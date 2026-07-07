@@ -6,39 +6,39 @@ import { motion, useInView } from 'framer-motion'
 const TRAITS = [
   {
     glyph: '◈',
-    label: '陪伴设计',
-    desc: '相信技术可以创造真实的情感连接，让 AI 成为生活的温暖伙伴。',
+    label: 'Emotional AI',
+    desc: '让 AI 从冷启动工具变成理解语境、情绪和长期关系的产品节点。',
     color: '#ff6b5b',
     bg: 'rgba(255,107,91,0.08)',
     border: 'rgba(255,107,91,0.20)',
   },
   {
     glyph: '◎',
-    label: '推荐智慧',
-    desc: '从零食到书影音，用 AI 帮你找到真正适合你的那一个。',
+    label: 'Taste Graph',
+    desc: '把偏好、场景和微小反馈沉淀成可进化的个人推荐系统。',
     color: '#2dd4bf',
     bg: 'rgba(45,212,191,0.08)',
     border: 'rgba(45,212,191,0.20)',
   },
   {
     glyph: '◐',
-    label: '教育引导',
-    desc: '高中选科、大学专业、职业转型 —— 用数据与人情味做决策。',
+    label: 'Decision Tools',
+    desc: '在选科、专业和职业路径里，用数据与人情味辅助关键选择。',
     color: '#fbbf24',
     bg: 'rgba(251,191,36,0.08)',
     border: 'rgba(251,191,36,0.20)',
   },
   {
     glyph: '◉',
-    label: 'AI 产品构建',
-    desc: '独立开发者视角，快速验证想法，从 0 到 1 打磨有用的产品。',
+    label: 'Product Lab',
+    desc: '用快速原型、真实反馈和强品牌识别，把想法变成可体验的产品。',
     color: '#a78bfa',
     bg: 'rgba(167,139,250,0.08)',
     border: 'rgba(167,139,250,0.20)',
   },
 ]
 
-const TAGS = ['Next.js', 'AI / LLM', 'Product Design', 'TypeScript', '独立开发', '内容创作']
+const TAGS = ['Companion AI', 'Recommendation', 'Education', 'Content Lab', 'Product Design', 'TypeScript']
 
 function FadeUp({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null)
@@ -63,7 +63,7 @@ export function About() {
     <section
       id="about"
       ref={sectionRef}
-      aria-label="关于我"
+      aria-label="Colorloops 品牌宣言"
       style={{ padding: '6rem 1.5rem', background: '#080810', position: 'relative', overflow: 'hidden' }}
     >
       {/* Subtle grid background */}
@@ -81,7 +81,7 @@ export function About() {
         <FadeUp>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '3rem' }}>
             <span style={{ width: 28, height: 1, background: '#ff6b5b', display: 'block' }} />
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', letterSpacing: '0.2em', color: '#ff6b5b', textTransform: 'uppercase' }}>About</span>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', letterSpacing: '0.2em', color: '#ff6b5b', textTransform: 'uppercase' }}>Manifest</span>
           </div>
         </FadeUp>
 
@@ -91,13 +91,13 @@ export function About() {
           <div>
             <FadeUp delay={0.05}>
               <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 'clamp(1.8rem, 4vw, 2.5rem)', lineHeight: 1.15, marginBottom: '1.5rem', color: '#f0f0fa' }}>
-                探索人与 AI 之间，
+                构建一个会记忆、
                 <br />
                 <span style={{
                   background: 'linear-gradient(135deg, #ff6b5b 0%, #a78bfa 60%, #2dd4bf 100%)',
                   WebkitBackgroundClip: 'text', backgroundClip: 'text', WebkitTextFillColor: 'transparent',
                 }}>
-                  更有温度的连接。
+                  会推荐、会陪伴的 AI 宇宙。
                 </span>
               </h2>
             </FadeUp>
@@ -105,17 +105,20 @@ export function About() {
             <FadeUp delay={0.1}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', color: 'rgba(240,240,250,0.58)', lineHeight: 1.75, fontSize: '0.92rem', marginBottom: '2rem' }}>
                 <p>
-                  你好，我是 Colorloops / 彩色循环 背后的创造者 —— 一个对 AI 应用充满好奇、喜欢把想法变成实际产品的独立开发者。
+                  Colorloops / 彩色循环不是单一产品，而是一组围绕个人生活场景生长的 AI 产品节点。
+                  它关注人的情绪、偏好、内容兴趣和重要选择，并把这些信号连接成长期可进化的体验。
                 </p>
                 <p>
-                  我相信 AI 不只是工具，它可以成为陪伴、顾问、甚至是一种新的表达方式。我的产品围绕四个核心方向展开：
+                  品牌的四个核心方向是：
                   {' '}<span style={{ color: '#f0f0fa', fontWeight: 500 }}>情感陪伴</span>、
                   {' '}<span style={{ color: '#f0f0fa', fontWeight: 500 }}>个性化推荐</span>、
-                  {' '}<span style={{ color: '#f0f0fa', fontWeight: 500 }}>BL 内容与文化</span>以及
-                  {' '}<span style={{ color: '#f0f0fa', fontWeight: 500 }}>教育与职业引导</span>。
+                  {' '}<span style={{ color: '#f0f0fa', fontWeight: 500 }}>内容文化实验</span>以及
+                  {' '}<span style={{ color: '#f0f0fa', fontWeight: 500 }}>教育与职业决策</span>。
+                  每个方向都是一个循环：输入真实需求，输出更懂人的智能产品。
                 </p>
                 <p>
-                  在产品构建之外，我也持续探索设计、写作与创意表达 —— 希望每一件作品都能让人感受到被理解的温暖。
+                  视觉上，Colorloops 保留光谱、轨道和信号感；体验上，它追求克制但有生命力的交互。
+                  科技感不是噪音，而是让用户感到系统正在回应自己。
                 </p>
               </div>
             </FadeUp>

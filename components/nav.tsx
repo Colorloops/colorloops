@@ -4,10 +4,10 @@ import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 
 const NAV_ITEMS = [
-  { label: 'About',    href: '#about'    },
+  { label: 'Manifest', href: '#about'    },
   { label: 'Products', href: '#products' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Resume',   href: '#resume'   },
+  { label: 'Proof',    href: '#projects' },
+  { label: 'Builder',  href: '#resume'   },
   { label: 'Contact',  href: '#contact'  },
 ]
 

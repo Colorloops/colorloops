@@ -4,10 +4,10 @@ const NAV_GROUPS = [
   {
     title: '导航',
     links: [
-      { label: '关于',   href: '#about' },
+      { label: '品牌宣言', href: '#about' },
       { label: '产品',   href: '#products' },
-      { label: '项目',   href: '#projects' },
-      { label: '简历',   href: '#resume' },
+      { label: '验证',   href: '#projects' },
+      { label: '创造者', href: '#resume' },
       { label: '联系',   href: '#contact' },
     ],
   },
@@ -68,7 +68,7 @@ export function Footer() {
               <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '1.05rem', color: '#f0f0fa', letterSpacing: '-0.02em' }}>Colorloops</span>
             </div>
             <p style={{ fontSize: '0.75rem', color: 'rgba(240,240,250,0.35)', lineHeight: 1.65, maxWidth: 180, marginBottom: '0.5rem' }}>
-              用 AI 构建有温度的产品。独立创造者品牌。
+              一个围绕陪伴、推荐、教育与内容智能体展开的 AI 产品品牌。
             </p>
             <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.65rem', color: 'rgba(240,240,250,0.2)', letterSpacing: '0.08em' }}>彩色循环</p>
           </div>

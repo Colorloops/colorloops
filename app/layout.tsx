@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Space_Grotesk, JetBrains_Mono } from 'next/font/google'
+import { ClickSpark } from '@/components/click-spark'
 import './globals.css'
 
 const spaceGrotesk = Space_Grotesk({
@@ -49,7 +50,7 @@ export default function RootLayout({
       style={{ backgroundColor: '#080810' }}
     >
       <body className="antialiased">
-        {children}
+        <ClickSpark>{children}</ClickSpark>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
