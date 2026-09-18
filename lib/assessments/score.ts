@@ -73,8 +73,8 @@ function numericScore(question: AssessmentQuestion, option: AssessmentOption): n
     return option.value
   }
 
-  const optionValues = question.options.map((candidate) => candidate.value)
-  return Math.min(...optionValues) + Math.max(...optionValues) - option.value
+  const selectedIndex = question.options.indexOf(option)
+  return question.options[question.options.length - selectedIndex - 1].value
 }
 
 function scoreBands(

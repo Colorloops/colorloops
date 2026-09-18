@@ -35,14 +35,22 @@ function hasValidAnswers(value: unknown): value is Record<string, number> {
   )
 }
 
+function isCanonicalIsoTimestamp(value: unknown): value is string {
+  if (typeof value !== 'string') {
+    return false
+  }
+
+  const timestamp = Date.parse(value)
+  return Number.isFinite(timestamp) && new Date(timestamp).toISOString() === value
+}
+
 function isStoredProgress(value: unknown, slug: string): value is StoredAssessmentProgress {
   return (
     isRecord(value) &&
     value.version === STORAGE_VERSION &&
     value.slug === slug &&
     hasValidAnswers(value.answers) &&
-    typeof value.updatedAt === 'string' &&
-    Number.isFinite(Date.parse(value.updatedAt))
+    isCanonicalIsoTimestamp(value.updatedAt)
   )
 }
 

@@ -81,6 +81,23 @@ describe('local assessment progress', () => {
     expect(loadLocalProgress('invalid')).toBeNull()
   })
 
+  it.each([
+    ['date-only', '2026-09-18'],
+    ['offset timestamp', '2026-09-18T16:30:00+08:00'],
+  ])('rejects a non-canonical %s updatedAt value', (slug, updatedAt) => {
+    localStorage.setItem(
+      `colorloops.assessment.${slug}`,
+      JSON.stringify({
+        version: 1,
+        slug,
+        answers: { q1: 1 },
+        updatedAt,
+      }),
+    )
+
+    expect(loadLocalProgress(slug)).toBeNull()
+  })
+
   it('clears only the requested assessment record', () => {
     saveLocalProgress('first', { answers: { q1: 1 } })
     saveLocalProgress('second', { answers: { q1: 2 } })

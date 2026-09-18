@@ -81,6 +81,35 @@ describe('scoreAssessment', () => {
     expect(scoreAssessment(definition, { q1: 3 }).total).toBe(0)
   })
 
+  it('reverses non-uniform option values by option order', () => {
+    const definition: AssessmentDefinition = {
+      ...bandedDefinition,
+      questions: [
+        {
+          id: 'q1',
+          prompt: 'Reverse keyed non-uniform prompt',
+          reverse: true,
+          options: [
+            { label: 'Low', value: 0 },
+            { label: 'Middle', value: 2 },
+            { label: 'High', value: 10 },
+          ],
+        },
+      ],
+      scoring: {
+        mode: 'bands',
+        bands: [
+          { min: 0, max: 2, resultId: 'low' },
+          { min: 3, max: 10, resultId: 'high' },
+        ],
+      },
+    }
+
+    expect(scoreAssessment(definition, { q1: 0 }).total).toBe(10)
+    expect(scoreAssessment(definition, { q1: 2 }).total).toBe(2)
+    expect(scoreAssessment(definition, { q1: 10 }).total).toBe(0)
+  })
+
   it('returns per-dimension totals and the winning dimension result', () => {
     const definition: AssessmentDefinition = {
       ...bandedDefinition,
