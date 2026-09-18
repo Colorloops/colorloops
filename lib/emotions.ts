@@ -4,7 +4,7 @@ export type EmotionTheme = {
   label: string
   accent: string
   soft: string
-  expression: 'calm' | 'wide' | 'resting' | 'soft' | 'sad' | 'wondering'
+  expression: 'calm' | 'wide' | 'resting' | 'soft' | 'sad' | 'wondering' | 'uncertain'
   companionLabel: string
   recommendation: string
 }
@@ -24,7 +24,7 @@ const themes: Record<EmotionKey, EmotionTheme> = {
   lonely: { label: '孤独', accent: 'var(--aqua)', soft: 'color-mix(in srgb, var(--aqua) 16%, var(--cream))', expression: 'soft', companionLabel: '陪你靠近一点', recommendation: '孤独不是你哪里做错了。可以从一条不需要立刻回复的消息开始。' },
   hurt: { label: '委屈', accent: 'var(--blush)', soft: 'color-mix(in srgb, var(--blush) 24%, var(--cream))', expression: 'sad', companionLabel: '陪你把委屈说出来', recommendation: '先承认那件事真的让你难受，再决定要不要解释、离开或寻求支持。' },
   lost: { label: '迷茫', accent: 'var(--aqua)', soft: 'color-mix(in srgb, var(--aqua) 10%, color-mix(in srgb, var(--violet) 10%, var(--cream)))', expression: 'wondering', companionLabel: '陪你找一小束光', recommendation: '不用一下子找到答案。选一个最小、最具体的方向，试着往前走一小步。' },
-  unclear: { label: '说不清', accent: 'var(--violet)', soft: 'color-mix(in srgb, var(--blush) 10%, color-mix(in srgb, var(--violet) 10%, var(--cream)))', expression: 'calm', companionLabel: '陪你待在说不清里', recommendation: '说不清也没有关系。你可以从身体、天气或今天发生的一件小事说起。' },
+  unclear: { label: '说不清', accent: 'var(--violet)', soft: 'color-mix(in srgb, var(--blush) 10%, color-mix(in srgb, var(--violet) 10%, var(--cream)))', expression: 'uncertain', companionLabel: '陪你待在说不清里', recommendation: '说不清也没有关系。你可以从身体、天气或今天发生的一件小事说起。' },
 }
 
 const defaultTheme: EmotionTheme = {

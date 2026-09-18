@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
+import { readFileSync } from 'node:fs'
 import HomePage from '@/app/page'
 import { getEmotionTheme, type EmotionKey } from '@/lib/emotions'
 
@@ -30,6 +31,26 @@ it.each(['anxious', 'tired', 'lonely', 'hurt', 'lost', 'unclear'] as EmotionKey[
     expect(['var(--coral)', 'var(--blush)', 'var(--violet)', 'var(--aqua)']).toContain(getEmotionTheme(key).accent)
   },
 )
+
+it('gives 说不清 a companion expression distinct from the default state', () => {
+  render(<HomePage />)
+  const defaultExpression = screen.getByRole('img', { name: /陪你慢慢靠近自己/ }).getAttribute('data-expression')
+
+  fireEvent.click(screen.getByRole('button', { name: '说不清', exact: true }))
+
+  expect(screen.getByRole('img', { name: /陪你待在说不清里/ })).toHaveAttribute('data-expression', 'uncertain')
+  expect(screen.getByRole('img', { name: /陪你待在说不清里/ })).not.toHaveAttribute('data-expression', defaultExpression)
+})
+
+it('keeps core homepage touch targets at 44px with a visible keyboard focus style', () => {
+  const styles = readFileSync('app/globals.css', 'utf8')
+
+  for (const selector of ['.emotion-option', '.text-button, .text-link', '.path-link']) {
+    expect(styles).toContain(`${selector} {`)
+    expect(styles.slice(styles.indexOf(`${selector} {`), styles.indexOf(`${selector} {`) + 260)).toContain('min-height: 44px')
+  }
+  expect(styles).toContain(':focus-visible { outline: 3px solid var(--focus);')
+})
 
 it.each([
   ['焦虑', 'anxious'], ['疲惫', 'tired'], ['孤独', 'lonely'],

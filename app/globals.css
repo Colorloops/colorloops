@@ -135,6 +135,7 @@ button:disabled { cursor: not-allowed; }
 .soft-companion[data-expression='soft'] .companion-eye { transform: scaleY(0.75); }.soft-companion[data-expression='soft'] .companion-mouth { width: 11%; left: 44.5%; }
 .soft-companion[data-expression='sad'] .companion-eye-left { transform: rotate(-12deg); }.soft-companion[data-expression='sad'] .companion-eye-right { transform: rotate(12deg); }.soft-companion[data-expression='sad'] .companion-mouth { top: 58%; border-radius: 100% 100% 0 0; }
 .soft-companion[data-expression='wondering'] .companion-eye-right { top: 37%; transform: scale(1.25); }.soft-companion[data-expression='wondering'] .companion-mouth { width: 8%; left: 46%; border-radius: 50%; }
+.soft-companion[data-expression='uncertain'] .companion-eye-left { top: 38%; transform: scaleY(0.7) rotate(-10deg); }.soft-companion[data-expression='uncertain'] .companion-eye-right { top: 44%; transform: scaleY(0.7) rotate(10deg); }.soft-companion[data-expression='uncertain'] .companion-mouth { width: 8%; left: 46%; height: 8%; border-radius: 50%; }
 .companion-heart { position: absolute; z-index: 1; right: 17%; bottom: 15%; display: grid; width: 24%; aspect-ratio: 1; place-items: center; border-radius: 50%; color: white; font-size: 0.78rem; box-shadow: 0 4px 12px rgb(48 40 63 / 16%); transition: background 350ms ease; }
 .companion-shadow { position: absolute; bottom: 8%; width: 46%; height: 7%; border-radius: 50%; background: rgb(48 40 63 / 12%); filter: blur(6px); }
 .soft-companion.is-compact { width: min(100%, 13rem); }
