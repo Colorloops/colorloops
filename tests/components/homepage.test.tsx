@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import HomePage from '@/app/page'
+import { getEmotionTheme, type EmotionKey } from '@/lib/emotions'
 
 afterEach(() => vi.unstubAllEnvs())
 
@@ -12,14 +13,23 @@ it('updates the feeling, companion, and recommendation, then resets them when sk
   fireEvent.click(screen.getByRole('button', { name: '疲惫', exact: true }))
   expect(experience).toHaveAttribute('data-emotion', 'tired')
   expect(screen.getByRole('button', { name: '疲惫', exact: true })).toHaveAttribute('aria-pressed', 'true')
-  expect(screen.getByRole('img', { name: /陪你放慢一点/ })).toBeInTheDocument()
+  expect(screen.getByRole('img', { name: /陪你放慢一点/ })).toHaveAttribute('data-expression', 'resting')
+  expect(screen.getByRole('status')).toHaveTextContent('已选择疲惫')
   expect(screen.getByTestId('emotion-recommendation').textContent).not.toBe(originalRecommendation)
 
   fireEvent.click(screen.getByRole('button', { name: '跳过选择' }))
   expect(experience).toHaveAttribute('data-emotion', 'default')
   expect(screen.getByRole('button', { name: '疲惫', exact: true })).toHaveAttribute('aria-pressed', 'false')
+  expect(screen.getByRole('status')).toHaveTextContent('尚未选择')
   expect(screen.getByTestId('emotion-recommendation')).toHaveTextContent(originalRecommendation!)
 })
+
+it.each(['anxious', 'tired', 'lonely', 'hurt', 'lost', 'unclear'] as EmotionKey[])(
+  'keeps the %s accent within the approved Colorloops palette',
+  (key) => {
+    expect(['var(--coral)', 'var(--blush)', 'var(--violet)', 'var(--aqua)']).toContain(getEmotionTheme(key).accent)
+  },
+)
 
 it.each([
   ['焦虑', 'anxious'], ['疲惫', 'tired'], ['孤独', 'lonely'],
