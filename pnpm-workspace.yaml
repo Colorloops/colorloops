@@ -11,3 +11,4 @@ onlyBuiltDependencies:
 allowBuilds:
   msw: true
   sharp: true
+  unrs-resolver: false

@@ -1,27 +1,12 @@
-import { Nav } from '@/components/nav'
-import { Hero } from '@/components/hero'
-import { About } from '@/components/about'
-import { FeaturedProduct } from '@/components/featured-product'
-import { Products } from '@/components/products'
-import { Projects } from '@/components/projects'
-import { Resume } from '@/components/resume'
-import { Contact } from '@/components/contact'
-import { Footer } from '@/components/footer'
+import { SiteShell } from '@/components/brand/site-shell'
 
-export default function Page() {
+export default function HomePage() {
   return (
-    <>
-      <Nav />
-      <main>
-        <Hero />
-        <About />
-        <FeaturedProduct />
-        <Products />
-        <Projects />
-        <Resume />
-        <Contact />
+    <SiteShell>
+      <main className="brand-home site-container">
+        <p className="eyebrow">彩色心绪，皆有回响</p>
+        <h1>让心绪有颜色，让陪伴有回响。</h1>
       </main>
-      <Footer />
-    </>
+    </SiteShell>
   )
 }
