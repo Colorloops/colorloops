@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
-import { exploration, professional } from '../fixtures/assessment'
+import { exploration, syntheticProfessional } from '../fixtures/assessment'
 
-vi.mock('@/lib/assessments/registry', () => ({ assessmentRegistry: [exploration, professional, { ...exploration, slug: 'blocked', release: 'blocked' }] }))
+vi.mock('@/lib/assessments/registry', () => ({ assessmentRegistry: [exploration, syntheticProfessional, { ...exploration, slug: 'blocked', release: 'blocked' }] }))
 
 import TestsPage from '@/app/tests/page'
 import TestPage, { getStaticAssessmentParams, generateMetadata, generateStaticParams } from '@/app/tests/[slug]/page'
@@ -14,7 +14,7 @@ it('publishes only released routes with stable canonical and anonymous metadata'
   expect(generateStaticParams()).toEqual([{ slug: 'sample-exploration' }, { slug: 'sample-professional' }])
   const meta = await generateMetadata({ params: Promise.resolve({ slug: 'sample-professional' }) })
   expect(meta.alternates?.canonical).toBe('/tests/sample-professional')
-  expect(meta.openGraph).toMatchObject({ url: '/tests/sample-professional', title: professional.share.title })
+  expect(meta.openGraph).toMatchObject({ url: '/tests/sample-professional', title: syntheticProfessional.share.title })
   expect(JSON.stringify(meta)).not.toContain('gentle')
 })
 

@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { AssessmentRunner } from '@/components/tests/assessment-runner'
 import { loadLocalProgress, saveLocalProgress } from '@/lib/assessments/storage'
-import { exploration, professional } from '../fixtures/assessment'
+import { exploration, syntheticProfessional } from '../fixtures/assessment'
 
 beforeEach(() => localStorage.clear())
 
@@ -72,7 +72,7 @@ it('excludes invalid stored answers when an assessment changes', () => {
 })
 
 it('shows professional results without an exploration share card or answers in the URL', () => {
-  render(<AssessmentRunner assessment={professional} />)
+  render(<AssessmentRunner assessment={syntheticProfessional} />)
   finish()
   expect(screen.queryByRole('region', { name: '匿名探索分享卡' })).not.toBeInTheDocument()
   expect(screen.getByRole('link', { name: '分享测试链接' })).toHaveAttribute('href', '/tests/sample-professional')

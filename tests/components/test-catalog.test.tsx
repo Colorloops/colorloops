@@ -1,15 +1,16 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { TestCatalog } from '@/components/tests/test-catalog'
-import { exploration, professional } from '../fixtures/assessment'
+import { exploration, syntheticProfessional } from '../fixtures/assessment'
 import { loadLocalProgress, saveLocalProgress } from '@/lib/assessments/storage'
 
 beforeEach(() => localStorage.clear())
 
 it('filters by kind and search while excluding blocked definitions', () => {
-  render(<TestCatalog assessments={[exploration, professional, { ...exploration, slug: 'blocked', title: '未审核测评', release: 'blocked' }]} />)
+  render(<TestCatalog assessments={[exploration, syntheticProfessional, { ...exploration, slug: 'blocked', title: '未审核测评', release: 'blocked' }]} />)
   expect(screen.queryByText('未审核测评')).not.toBeInTheDocument()
+  expect(screen.getByRole('link', { name: /合成专业测评（仅供软件测试）/ })).toHaveAttribute('href', '/tests/sample-professional')
   fireEvent.click(screen.getByRole('tab', { name: '彩绪探索' }))
-  expect(screen.queryByText('PHQ-9')).not.toBeInTheDocument()
+  expect(screen.queryByRole('link', { name: /合成专业测评（仅供软件测试）/ })).not.toBeInTheDocument()
   expect(screen.getByRole('link', { name: /心绪观察练习/ })).toHaveAttribute('href', '/tests/sample-exploration')
   fireEvent.change(screen.getByRole('searchbox'), { target: { value: '不存在' } })
   expect(screen.getByText(/没有找到/)).toBeVisible()

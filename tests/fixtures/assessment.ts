@@ -13,6 +13,11 @@ export const exploration: AssessmentDefinition = {
   share: { title: '心绪观察练习', description: '给自己一点观察的时间。' },
 }
 
-export const professional: AssessmentDefinition = {
-  ...exploration, slug: 'sample-professional', title: 'PHQ-9', kind: 'professional', risk: 'elevated',
+// Synthetic software fixture only; not a clinical instrument or validated scoring model.
+export const syntheticProfessional: AssessmentDefinition = {
+  ...exploration, slug: 'sample-professional', title: '合成专业测评（仅供软件测试）', kind: 'professional', risk: 'elevated',
+  description: '用于验证专业测评界面的合成数据。',
+  source: { label: '合成软件测试夹具' },
+  safety: { disclaimer: '仅供软件测试，不是临床量表，不提供健康结论。' },
+  share: { title: '合成专业测评（仅供软件测试）', description: '仅供软件测试的合成数据。' },
 }
