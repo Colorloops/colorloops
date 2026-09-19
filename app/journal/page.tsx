@@ -4,6 +4,7 @@ import { JournalCard } from '@/components/journal/journal-card'
 import { journalCategories, journalEntries } from '@/content/journal'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/journal' },
   title: '心绪杂志',
   description: '用慢一点的文字，认识情绪、关系、选择与自己。',
   openGraph: {

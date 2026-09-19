@@ -8,6 +8,7 @@ import { getStaticAssessmentParams } from './assessment-params'
 import '../tests.css'
 
 interface Props { params: Promise<{ slug: string }> }
+export const dynamicParams = false
 function getAssessment(slug: string) { return assessmentRegistry.find((entry) => entry.slug === slug && entry.release !== 'blocked') }
 export { getStaticAssessmentParams }
 

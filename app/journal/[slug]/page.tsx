@@ -8,6 +8,8 @@ interface JournalDetailPageProps {
   params: Promise<{ slug: string }>
 }
 
+export const dynamicParams = false
+
 export function generateStaticParams() {
   return journalEntries.map(({ slug }) => ({ slug }))
 }
@@ -19,6 +21,7 @@ export async function generateMetadata({ params }: JournalDetailPageProps): Prom
   if (!entry) return {}
 
   return {
+    alternates: { canonical: `/journal/${entry.slug}` },
     title: entry.title,
     description: entry.dek,
     openGraph: {

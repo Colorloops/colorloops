@@ -18,7 +18,7 @@ it('provides the approved navigation and configured companion destination', () =
   expect(within(screen.getByRole('banner')).getByRole('link', { name: 'Colorloops 彩绪首页' })).toHaveAttribute('href', '/')
 })
 
-it.each([undefined, '', 'javascript:alert(1)', '/chat', 'not-a-url'])(
+it.each([undefined, '', 'javascript:alert(1)', '/chat', 'not-a-url', 'https://user:secret@companion.example.test/start'])(
   'disables companion actions when the product URL is unavailable or invalid (%s)',
   (url) => {
     vi.stubEnv('NEXT_PUBLIC_COMPANION_URL', url)

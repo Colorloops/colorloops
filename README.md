@@ -1,53 +1,35 @@
-# Colorloops Personal Site
+# Colorloops 彩绪品牌官网
 
-彩色循环 Colorloops 的个人独立站源码，基于 Next.js、React、Framer Motion 和 Tailwind CSS。
+Next.js 静态导出的首版品牌站：情绪入口、10 个原创探索、心绪杂志与关于彩绪。测评记录保存在当前浏览器，可由用户清除。专业量表尚未发布，站内 AI 对话属于后续阶段。
 
-## 本地开发
+## 本地运行与验证
 
 ```bash
 pnpm install
-pnpm exec next dev --hostname 0.0.0.0 --port 3000
+pnpm dev
+pnpm test
+pnpm lint
+pnpm exec tsc --noEmit
+pnpm run build
+pnpm test:e2e
 ```
 
-打开：
+本地开发地址为 `http://localhost:3000`，构建产物在 `out/`。浏览器测试需要 Chromium 及允许启动本地服务；测试自己启动 3000 和 3101 端口，请先停止占用这些端口的预览。
 
-```text
-http://localhost:3000
-http://你的局域网IP:3000
-```
+## 部署配置
 
-当前本机局域网地址：
+复制 `.env.example` 为 `.env.local`，或在部署平台设置环境变量，然后重新构建：
 
-```text
-http://192.168.0.103:3000
-```
+- `NEXT_PUBLIC_SITE_URL`：真实官网的完整 HTTP(S) origin（协议和域名，不带路径、查询参数、片段或用户名密码）。它优先于部署平台的 `VERCEL_URL`；若只有 `VERCEL_URL`，会以 HTTPS 解析该部署域名。两者均未配置时仅为本地预览回退到 `http://localhost:3000`。不要把该回退作为正式网站地址；生产域名尚未指定。
+- `NEXT_PUBLIC_COMPANION_URL`：真实 AI 情绪陪伴产品页地址。此项仍待提供；留空或无效时所有陪伴入口保持禁用并提示尚未开放。配置真实地址后，入口会直接跳转到该产品页。公开前需验证产品页可访问及其注册或购买流程。
 
-## 构建检查
+环境变量在静态构建时生效，修改后必须重新构建。浏览器自动化使用保留测试域名 `https://release.example.test` 验证 canonical、分享 URL 和图片地址，不代表生产域名。
 
-```bash
-CI=true pnpm run build
-```
+## 首版范围
 
-## 主要文件
+- `/`、`/tests`、10 个 `/tests/[slug]`、`/journal`、4 篇 `/journal/[slug]`、`/about`。
+- 本机探索记录、主动清除、无个人资料和逐题答案的匿名 SVG 分享卡。
+- 专业量表来源审查见 `docs/assessments/`；PHQ-9、GAD-7、RSES、ASRS-6、PBI 均未上线。
+- 第二阶段 10 次站内 AI 对话仅保留说明区域，没有输入框、发送按钮或模拟回复。首版交付后另行确认是否启动。
 
-```text
-app/page.tsx                  # 页面区块组合
-app/layout.tsx                # 元信息、字体、全局布局
-app/globals.css               # 全局样式、动画、主题变量
-components/nav.tsx            # 导航
-components/hero.tsx           # 首屏粒子和循环视觉
-components/about.tsx          # 个人介绍
-components/featured-product.tsx # 主推 AI 电子伴侣
-components/products.tsx       # 产品矩阵
-components/projects.tsx       # 作品项目
-components/resume.tsx         # 简历和技能
-components/contact.tsx        # 联系入口
-components/footer.tsx         # 页脚
-```
-
-## 设计方向
-
-- 深色 Colorloops OS 风格
-- 彩色循环轨道和粒子背景
-- 多产品入口，未来可挂到同一个主域名下的子域名
-- 兼顾个人简历、作品集和 AI 产品展示
+发布证据与限制见 [QA 记录](docs/qa/2026-09-18-colorloops-brand-site-rebuild.md)。

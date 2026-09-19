@@ -11,16 +11,16 @@ it('updates the feeling, companion, and recommendation, then resets them when sk
   const originalRecommendation = screen.getByTestId('emotion-recommendation').textContent
   expect(experience).toHaveAttribute('data-emotion', 'default')
 
-  fireEvent.click(screen.getByRole('button', { name: '疲惫', exact: true }))
+  fireEvent.click(screen.getByRole('button', { name: '疲惫' }))
   expect(experience).toHaveAttribute('data-emotion', 'tired')
-  expect(screen.getByRole('button', { name: '疲惫', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  expect(screen.getByRole('button', { name: '疲惫' })).toHaveAttribute('aria-pressed', 'true')
   expect(screen.getByRole('img', { name: /陪你放慢一点/ })).toHaveAttribute('data-expression', 'resting')
   expect(screen.getByRole('status')).toHaveTextContent('已选择疲惫')
   expect(screen.getByTestId('emotion-recommendation').textContent).not.toBe(originalRecommendation)
 
   fireEvent.click(screen.getByRole('button', { name: '跳过选择' }))
   expect(experience).toHaveAttribute('data-emotion', 'default')
-  expect(screen.getByRole('button', { name: '疲惫', exact: true })).toHaveAttribute('aria-pressed', 'false')
+  expect(screen.getByRole('button', { name: '疲惫' })).toHaveAttribute('aria-pressed', 'false')
   expect(screen.getByRole('status')).toHaveTextContent('尚未选择')
   expect(screen.getByTestId('emotion-recommendation')).toHaveTextContent(originalRecommendation!)
 })
@@ -36,7 +36,7 @@ it('gives 说不清 a companion expression distinct from the default state', () 
   render(<HomePage />)
   const defaultExpression = screen.getByRole('img', { name: /陪你慢慢靠近自己/ }).getAttribute('data-expression')
 
-  fireEvent.click(screen.getByRole('button', { name: '说不清', exact: true }))
+  fireEvent.click(screen.getByRole('button', { name: '说不清' }))
 
   expect(screen.getByRole('img', { name: /陪你待在说不清里/ })).toHaveAttribute('data-expression', 'uncertain')
   expect(screen.getByRole('img', { name: /陪你待在说不清里/ })).not.toHaveAttribute('data-expression', defaultExpression)
@@ -58,7 +58,7 @@ it.each([
 ])('lets the visitor select %s without storing the feeling', (label, key) => {
   const storage = vi.spyOn(Storage.prototype, 'setItem')
   render(<HomePage />)
-  fireEvent.click(screen.getByRole('button', { name: label, exact: true }))
+  fireEvent.click(screen.getByRole('button', { name: label }))
   expect(screen.getByTestId('home-experience')).toHaveAttribute('data-emotion', key)
   expect(storage).not.toHaveBeenCalled()
   storage.mockRestore()

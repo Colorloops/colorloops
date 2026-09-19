@@ -1,8 +1,11 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
+import { getSiteOrigin } from '@/lib/site-origin'
 import './globals.css'
 
 export const metadata: Metadata = {
+  metadataBase: getSiteOrigin(),
+  alternates: { canonical: '/' },
   title: {
     default: 'Colorloops 彩绪 · 让心绪有颜色，让陪伴有回响。',
     template: '%s · Colorloops 彩绪',
@@ -13,6 +16,7 @@ export const metadata: Metadata = {
     description: '让心绪有颜色，让陪伴有回响。',
     type: 'website',
     locale: 'zh_CN',
+    images: ['/assets/colorloops-logo-transparent-light.png'],
   },
 }
 
@@ -25,7 +29,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="zh-CN">
+    <html lang="zh-CN" data-scroll-behavior="smooth">
       <body>
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}

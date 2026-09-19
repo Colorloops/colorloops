@@ -7,7 +7,8 @@ export function getCompanionUrl(): string | undefined {
 
   try {
     const url = new URL(configuredUrl)
-    return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : undefined
+    const isHttp = url.protocol === 'https:' || url.protocol === 'http:'
+    return isHttp && !url.username && !url.password ? url.href : undefined
   } catch {
     return undefined
   }

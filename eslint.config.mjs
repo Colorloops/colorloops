@@ -13,13 +13,5 @@ export default defineConfig([
   },
   globalIgnores([
     '.next/**', 'out/**', 'build/**', 'next-env.d.ts', 'playwright-report/**', 'test-results/**',
-    // Retired homepage contact section: legacy JSX comment text.
-    'components/contact.tsx',
-    // Retired project gallery: legacy JSX comment text.
-    'components/projects.tsx',
-    // Retired WebGL stage: legacy render purity and effect violations.
-    'components/interactive-3d-background.tsx',
-    // Retired personal resume: legacy unused imports.
-    'components/resume.tsx',
   ]),
 ])

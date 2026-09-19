@@ -46,10 +46,18 @@ for (const assessment of assessmentRegistry.filter((entry) => entry.release !== 
       await page.getByRole('button', { name: index === assessment.questions.length - 1 ? '查看结果' : '下一题' }).click()
     }
     await expect(page.getByRole('link', { name: '分享测试链接' })).toHaveAttribute('href', `/tests/${assessment.slug}`)
+    const cardUrl = await page.getByRole('link', { name: '下载匿名分享卡' }).getAttribute('href')
+    const card = decodeURIComponent(cardUrl!.split(',').slice(1).join(','))
+    expect(card).toContain(assessment.title)
+    expect(card).toContain('不是诊断')
+    expect(card).not.toMatch(/本次得分|answers|updatedAt|resultId|姓名/)
+    for (const question of assessment.questions) expect(card).not.toContain(question.prompt)
+    expect(await page.evaluate((slug) => localStorage.getItem(`colorloops.assessment.${slug}`), assessment.slug)).not.toBeNull()
     await page.reload()
     await page.getByRole('checkbox').check()
     await page.getByRole('button', { name: '查看上次结果' }).click()
     await page.getByRole('button', { name: '清除本次本地记录' }).click()
     await expect(page.getByRole('button', { name: '开始测试' })).toBeDisabled()
+    expect(await page.evaluate((slug) => localStorage.getItem(`colorloops.assessment.${slug}`), assessment.slug)).toBeNull()
   })
 }

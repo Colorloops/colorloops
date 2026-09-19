@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { SiteShell } from '@/components/brand/site-shell'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/about' },
   title: '关于彩绪',
   description: '了解 Colorloops 彩绪的品牌故事、使用边界与隐私原则。',
 }
