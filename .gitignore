@@ -19,6 +19,10 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+# Playwright browser-test artifacts
+test-results/
+playwright-report/
+
 # env files
 .env
 .env.local

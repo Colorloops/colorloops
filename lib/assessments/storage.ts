@@ -107,3 +107,18 @@ export function clearLocalProgress(slug: string): boolean {
     return false
   }
 }
+
+// Also removes records for assessments that are no longer in the public registry.
+export function clearAllLocalProgress(): boolean {
+  const storage = browserStorage()
+  if (!storage) return false
+  try {
+    const keys = Array.from({ length: storage.length }, (_, index) => storage.key(index))
+    for (const key of keys) {
+      if (key?.startsWith(STORAGE_PREFIX)) storage.removeItem(key)
+    }
+    return true
+  } catch {
+    return false
+  }
+}
