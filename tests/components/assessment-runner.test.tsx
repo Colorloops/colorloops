@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { AssessmentRunner } from '@/components/tests/assessment-runner'
 import { loadLocalProgress, saveLocalProgress } from '@/lib/assessments/storage'
 import { exploration, professional } from '../fixtures/assessment'
@@ -37,6 +37,18 @@ it('requires consent and an answer, permits back navigation, scores and clears l
   fireEvent.click(screen.getByRole('button', { name: '清除本次本地记录' }))
   expect(loadLocalProgress(exploration.slug)).toBeNull()
   expect(screen.getByRole('button', { name: '开始测试' })).toBeDisabled()
+})
+
+it('moves focus to the active question and then the result heading', async () => {
+  render(<AssessmentRunner assessment={exploration} />)
+  start()
+  await waitFor(() => expect(screen.getByRole('group', { name: '今天想放慢一点吗？' })).toHaveFocus())
+  fireEvent.click(screen.getByRole('radio', { name: '有时' }))
+  fireEvent.click(screen.getByRole('button', { name: '下一题' }))
+  await waitFor(() => expect(screen.getByRole('group', { name: '今天想留一点空间吗？' })).toHaveFocus())
+  fireEvent.click(screen.getByRole('radio', { name: '经常' }))
+  fireEvent.click(screen.getByRole('button', { name: '查看结果' }))
+  await waitFor(() => expect(screen.getByRole('heading', { name: '给自己一点空间' })).toHaveFocus())
 })
 
 it('resumes a saved answer after consent and restarts without stale answers', () => {
