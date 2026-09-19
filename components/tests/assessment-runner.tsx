@@ -2,11 +2,13 @@
 
 import { useRef, useState } from 'react'
 import { scoreAssessment } from '@/lib/assessments/score'
+import { evaluateSafety } from '@/lib/assessments/safety'
 import { clearLocalProgress, saveLocalProgress } from '@/lib/assessments/storage'
 import type { AssessmentAnswers, AssessmentDefinition, AssessmentResult as Result } from '@/lib/assessments/types'
 import { AssessmentResult } from './assessment-result'
 import { ProgressControls } from './progress-controls'
 import { useLocalAnswers } from './local-progress'
+import { SafetyNotice } from './safety-notice'
 
 export function AssessmentRunner({ assessment }: { assessment: AssessmentDefinition }) {
   const saved = useLocalAnswers(assessment)
@@ -35,6 +37,7 @@ export function AssessmentRunner({ assessment }: { assessment: AssessmentDefinit
     focusAfterRender(introTitleRef)
   }
   return <div className="assessment-runner">
+    {stage !== 'intro' && <SafetyNotice outcome={evaluateSafety(assessment, answers)} />}
     {stage === 'intro' && <section aria-labelledby="assessment-intro-title"><h2 id="assessment-intro-title" ref={introTitleRef} tabIndex={-1}>开始前，给自己一点时间</h2><p>{assessment.description}</p><p>{total} 题{assessment.estimatedMinutes ? ` · 约 ${assessment.estimatedMinutes} 分钟` : ''}。你可以随时暂停或清除本地记录。</p>
       <div className="assessment-boundary"><p>{assessment.safety.disclaimer}</p>{assessment.safety.audience && <p>适用人群：{assessment.safety.audience}</p>}{assessment.safety.recallPeriod && <p>回想范围：{assessment.safety.recallPeriod}</p>}{assessment.safety.limitations?.map((limitation) => <p key={limitation}>{limitation}</p>)}<p>来源：{assessment.source.url ? <a className="text-link" href={assessment.source.url} target="_blank" rel="noopener noreferrer">{assessment.source.label}</a> : assessment.source.label}</p>{assessment.source.citation && <p>{assessment.source.citation}</p>}</div>
       <p>答案只保存在本机浏览器，不上传。共用设备上，完成后请清除记录。</p>

@@ -60,6 +60,25 @@ export interface AssessmentSafety {
   audience?: string
   recallPeriod?: string
   limitations?: readonly string[]
+  /** Reviewed rules from a cleared definition; values refer to raw answer options. */
+  answerRules?: readonly AssessmentSafetyRule[]
+}
+
+export interface SafetyResource {
+  label: string
+  href: string
+}
+
+export interface SafetyOutcome {
+  level: 'standard' | 'elevated' | 'urgent'
+  message: string
+  resources: readonly SafetyResource[]
+}
+
+export interface AssessmentSafetyRule {
+  questionId: string
+  values: readonly number[]
+  outcome: SafetyOutcome & { level: 'elevated' | 'urgent' }
 }
 
 export interface AssessmentShare {
