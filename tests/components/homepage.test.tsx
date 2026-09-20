@@ -2,6 +2,8 @@ import { fireEvent, render, screen, within } from '@testing-library/react'
 import { readFileSync } from 'node:fs'
 import HomePage from '@/app/page'
 import { getEmotionTheme, type EmotionKey } from '@/lib/emotions'
+import { assessmentRegistry } from '@/lib/assessments/registry'
+import { journalEntries } from '@/content/journal'
 
 afterEach(() => vi.unstubAllEnvs())
 
@@ -84,4 +86,18 @@ it('keeps the homepage chat actions disabled while the product destination is un
     expect(screen.getByRole('button', { name })).toBeDisabled()
   }
   expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
+})
+
+it('links featured tests and journal cards to real registry entries', () => {
+  render(<HomePage />)
+
+  for (const assessment of assessmentRegistry.filter((entry) => entry.release !== 'blocked').slice(0, 2)) {
+    expect(screen.getByRole('link', { name: assessment.title })).toHaveAttribute('href', `/tests/${assessment.slug}`)
+    expect(screen.getByText(assessment.description)).toBeVisible()
+  }
+
+  for (const entry of journalEntries.slice(0, 3)) {
+    expect(screen.getByRole('link', { name: entry.title })).toHaveAttribute('href', `/journal/${entry.slug}`)
+    expect(screen.getByText(entry.dek)).toBeVisible()
+  }
 })

@@ -18,6 +18,7 @@ describe('journal content', () => {
       expect(entry.dek.length).toBeGreaterThan(0)
       expect(entry.body.length).toBeGreaterThan(0)
       expect(entry.shareImage).toMatch(/^\/[^\s]+$/)
+      expect(entry.shareImage).toBe('/assets/colorloops-brand-share.png')
       expect(Number.isNaN(Date.parse(entry.publishedAt))).toBe(false)
     }
   })

@@ -1,0 +1,37 @@
+<svg viewBox="0 0 1200 630" width="1200" height="630" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title description">
+  <title id="title">Colorloops 彩绪</title>
+  <desc id="description">让心绪有颜色，让陪伴有回响。</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF9F2"/>
+      <stop offset="0.55" stop-color="#FFF9F2"/>
+      <stop offset="1" stop-color="#F4F1FF"/>
+    </linearGradient>
+    <linearGradient id="gradOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF9A8B"/>
+      <stop offset="35%" stop-color="#F7B2D9"/>
+      <stop offset="70%" stop-color="#9B8CFF"/>
+      <stop offset="100%" stop-color="#6FD6E8"/>
+    </linearGradient>
+    <linearGradient id="gradInner" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6FD6E8"/>
+      <stop offset="50%" stop-color="#9B8CFF"/>
+      <stop offset="100%" stop-color="#FF9A8B"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" rx="48" fill="url(#background)"/>
+  <circle cx="1080" cy="82" r="145" fill="#F7B2D9" opacity="0.18"/>
+  <circle cx="1038" cy="600" r="210" fill="#6FD6E8" opacity="0.13"/>
+  <circle cx="120" cy="570" r="128" fill="#FF9A8B" opacity="0.11"/>
+  <g transform="translate(105 195)">
+    <circle cx="120" cy="120" r="84" fill="none" stroke="url(#gradOuter)" stroke-width="11" stroke-linecap="round" stroke-dasharray="500 38" transform="rotate(-35 120 120)"/>
+    <path d="M84 120 C84 98 104 98 120 120 C136 142 156 142 156 120 C156 98 136 98 120 120 C104 142 84 142 84 120" fill="none" stroke="url(#gradInner)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="120" cy="120" r="5" fill="#9B8CFF"/>
+  </g>
+  <text x="410" y="272" fill="#30283F" font-family="Inter, PingFang SC, Microsoft YaHei, sans-serif" font-size="72" font-weight="700" letter-spacing="-2">Colorloops 彩绪</text>
+  <text x="414" y="352" fill="#675E73" font-family="Inter, PingFang SC, Microsoft YaHei, sans-serif" font-size="34" font-weight="500">让心绪有颜色，让陪伴有回响。</text>
+  <rect x="414" y="397" width="112" height="8" rx="4" fill="#FF9A8B"/>
+  <rect x="538" y="397" width="112" height="8" rx="4" fill="#F7B2D9"/>
+  <rect x="662" y="397" width="112" height="8" rx="4" fill="#9B8CFF"/>
+  <rect x="786" y="397" width="112" height="8" rx="4" fill="#6FD6E8"/>
+</svg>

@@ -7,7 +7,7 @@ import { originalSource, preferenceSafety } from './shared'
 export const innerRhythm: ExplorationAssessmentDefinition = {
   slug: 'inner-rhythm', title: '内在节拍', kind: 'exploration', risk: 'low', release: 'released',
   description: '你更习惯怎样进入状态？从匀速推进、整段沉浸、灵活换挡三种节奏里，观察最近的偏好。',
-  category: '生活节奏', estimatedMinutes: 3,
+  category: '人格探索', estimatedMinutes: 3,
   questions: [
     { id: 'inner-rhythm-q1', prompt: '有一件想做的小项目，你更愿意怎样开始？', options: [
       { label: '每天留一小段固定时间', value: 0, dimensions: { cadence: 1 } },

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { SiteShell } from '@/components/brand/site-shell'
 import { JournalCard } from '@/components/journal/journal-card'
 import { journalCategories, journalEntries } from '@/content/journal'
+import { BRAND_SHARE_IMAGE } from '@/lib/share-metadata'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/journal' },
@@ -10,8 +11,9 @@ export const metadata: Metadata = {
   openGraph: {
     title: '心绪杂志 · Colorloops 彩绪',
     description: '给那些不想被催着解决的时刻，几篇慢慢读的文字。',
-    images: ['/assets/colorloops-logo-transparent-light.png'],
+    images: [{ url: BRAND_SHARE_IMAGE, width: 1200, height: 630, alt: 'Colorloops 彩绪 · 心绪杂志' }],
   },
+  twitter: { card: 'summary_large_image', images: [BRAND_SHARE_IMAGE] },
 }
 
 export default function JournalPage() {

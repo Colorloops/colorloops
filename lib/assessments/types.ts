@@ -1,6 +1,7 @@
 export type AssessmentKind = 'professional' | 'exploration'
 export type AssessmentRisk = 'low' | 'elevated' | 'high'
 export type AssessmentRelease = 'released' | 'blocked'
+export type AssessmentCategory = '情绪状态' | '人格探索' | '亲密关系' | '压力与职场' | '成长与选择'
 
 export type AssessmentAnswers = Readonly<Record<string, number>>
 
@@ -91,7 +92,7 @@ interface AssessmentDefinitionBase {
   slug: string
   title: string
   description: string
-  category?: string
+  category?: AssessmentCategory
   estimatedMinutes?: number
   questions: readonly AssessmentQuestion[]
   scoring: AssessmentScoring

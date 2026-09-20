@@ -6,7 +6,7 @@ import { explorationSafety, frequencyOptions as options, originalSource } from '
 export const intimacyDistance: ExplorationAssessmentDefinition = {
   slug: 'intimacy-distance', title: '舒服的距离', kind: 'exploration', risk: 'low', release: 'released',
   description: '想一段让你基本安心的友情、亲情或伴侣关系。此刻，你更需要靠近还是一点空间？',
-  category: '亲密与边界', estimatedMinutes: 2,
+  category: '亲密关系', estimatedMinutes: 2,
   questions: [
     { id: 'intimacy-distance-q1', prompt: '有空闲时，我希望和这个人多待一会儿。', options },
     { id: 'intimacy-distance-q2', prompt: '相处一段时间后，我更想安排一段不被打扰的独处。', options, reverse: true },

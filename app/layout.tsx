@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { getSiteOrigin } from '@/lib/site-origin'
+import { BRAND_SHARE_IMAGE } from '@/lib/share-metadata'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -16,8 +17,9 @@ export const metadata: Metadata = {
     description: '让心绪有颜色，让陪伴有回响。',
     type: 'website',
     locale: 'zh_CN',
-    images: ['/assets/colorloops-logo-transparent-light.png'],
+    images: [{ url: BRAND_SHARE_IMAGE, width: 1200, height: 630, alt: 'Colorloops 彩绪 · 让心绪有颜色，让陪伴有回响。' }],
   },
+  twitter: { card: 'summary_large_image', images: [BRAND_SHARE_IMAGE] },
 }
 
 export const viewport: Viewport = {

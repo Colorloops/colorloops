@@ -1,30 +1,35 @@
 import type { ExplorationAssessmentDefinition } from '@/lib/assessments/types'
 import { explorationSafety, frequencyOptions as options, originalSource } from './shared'
 
-// Single axis: perceived discretionary space amid obligations, not time-management ability.
-// Direct items capture usable choice; reverse items capture externally occupied time.
+// Single axis: how much one self-chosen concern occupies attention, emotion, time, and
+// daily choices. Even items reverse available mental room; this is not a symptom screen.
 export const lifeOccupation: ExplorationAssessmentDefinition = {
-  slug: 'life-occupation', title: '生活留白', kind: 'exploration', risk: 'low', release: 'released',
-  description: '日程里装着许多事情，你自己还剩多少位置？看看最近能自由支配的生活空间。',
-  category: '生活节奏', estimatedMinutes: 2,
+  slug: 'life-occupation', title: '这件事，正在占据你多少生活？', kind: 'exploration', risk: 'low', release: 'released',
+  description: '先选定一件最近挂心的事，看看它进入了多少注意力、情绪、时间和日常选择。',
+  category: '成长与选择', estimatedMinutes: 2,
   questions: [
-    { id: 'life-occupation-q1', prompt: '一天里，我能找到一段由自己决定怎么使用的时间。', options },
-    { id: 'life-occupation-q2', prompt: '计划中的空闲，很快就被别人的临时需要填满。', options, reverse: true },
-    { id: 'life-occupation-q3', prompt: '遇到新安排时，我有实际余地选择接受或推迟。', options },
-    { id: 'life-occupation-q4', prompt: '完成必须做的事后，我已没有空间做自己想做的事。', options, reverse: true },
-    { id: 'life-occupation-q5', prompt: '我能为一件没有任务目标的小事留点时间。', options },
-    { id: 'life-occupation-q6', prompt: '一整天的节奏，几乎都由消息、责任或他人的安排决定。', options, reverse: true },
-    { id: 'life-occupation-q7', prompt: '当计划出现变化时，我有一些可调整的余地。', options },
-    { id: 'life-occupation-q8', prompt: '即使只是短暂停下来，我也担心后面的事情会堆起来。', options, reverse: true },
+    { id: 'life-occupation-q1', prompt: '醒来或准备睡觉时，这件事常常先进入我的脑海。', options },
+    { id: 'life-occupation-q2', prompt: '做其他事情时，我能把这件事暂时放在一边，把注意力带回眼前。', options, reverse: true },
+    { id: 'life-occupation-q3', prompt: '我会因为这件事反复查看消息、资料或相关线索。', options },
+    { id: 'life-occupation-q4', prompt: '这件事之外，我仍有一些时段可以放松或投入别的兴趣。', options, reverse: true },
+    { id: 'life-occupation-q5', prompt: '这件事的变化，很容易带动我当天大部分的情绪。', options },
+    { id: 'life-occupation-q6', prompt: '和别人聊不同话题时，我能不把谈话绕回这件事。', options, reverse: true },
+    { id: 'life-occupation-q7', prompt: '我会围绕这件事调整原本的休息、见面或日常安排。', options },
+    { id: 'life-occupation-q8', prompt: '即使这件事还没有答案，我也知道什么时候先停下来。', options, reverse: true },
   ],
   scoring: { mode: 'bands', bands: [
     { min: 0, max: 7, resultId: 'small-opening' }, { min: 8, max: 15, resultId: 'protected-pocket' }, { min: 16, max: 24, resultId: 'room-for-choice' },
   ] },
   results: {
-    'small-opening': { title: '先腾一小格', summary: '最近的日程可能被责任填得很满，属于自己的时间容易被挤走。这不一定是时间管理的问题。', description: '照护、经济和工作条件都会影响余地。能协商的部分很小，也值得被看见。', recommendations: ['找出一件可以与别人分担、简化或延后的事。', '先保护一个现实可行的小空档，不额外安排“提升自己”的任务。'] },
-    'protected-pocket': { title: '留白需要守护', summary: '你似乎已经有一些自己的时间，但它有时仍会被临时安排占用。关键可能是保护它，而非填得更有效率。', description: '留白可以用于无所事事，不必每次都有明确产出。', recommendations: ['把一个自主时段像普通约定一样写进日程。', '对临时请求先确认时限，避免默认立刻处理。'] },
-    'room-for-choice': { title: '生活有可选项', summary: '最近你似乎有一定空间调整日程，也能为兴趣、休息或临时变化留位置。', description: '这种余地可能来自资源和协作，不是个人优越性的证明，也无需全部用满。', recommendations: ['保留一段没有用途的空白时间。', '回顾是谁或什么条件帮助了你，维护这份支持。'] },
+    'small-opening': { title: '它还留在生活的一角', summary: '这件事会被你想起，但目前似乎没有占满大部分注意力和安排。你仍有一些空间回到其他人和事。', description: '占据程度会随进展和环境改变；较低的分数不代表这件事不重要。', recommendations: ['记下你已经能暂时放下它的时刻。', '保留一种让生活继续向前的小安排。'] },
+    'protected-pocket': { title: '它正在反复回来', summary: '这件事似乎会多次进入你的注意力、情绪或安排，但生活里仍有一些没有被它占据的部分。', description: '反复想到一件未解决的事很常见；先观察触发它的时刻，不必急着责备自己。', recommendations: ['给思考这件事设一个明确时段，结束后转向具体活动。', '把“我能做什么”和“现在无法决定什么”分开写下。'] },
+    'room-for-choice': { title: '它几乎占满了视线', summary: '这件事最近可能进入了许多时刻，影响情绪、注意力、休息或原本的安排。先争取一点不围绕它运转的空间。', description: '这不是焦虑、强迫或其他状况的判断。若这种占据持续影响睡眠、进食、工作或安全，请考虑寻求可信赖的人或专业支持。', recommendations: ['先保护一段不继续查找或处理它的短时间。', '告诉一个可信赖的人：这件事正在怎样影响你的日常。'] },
   },
-  source: originalSource, safety: explorationSafety,
-  share: { title: '我的生活留白观察', description: '看见日程中属于自己的空间；匿名卡片不含姓名、答案或分数。' },
+  source: originalSource,
+  safety: {
+    ...explorationSafety,
+    audience: '希望观察一件具体挂心事如何影响日常的成年人。若这件事涉及即时危险或人身安全，请优先联系现实中的支持与紧急资源。',
+    recallPeriod: '请先选定同一件最近两周持续挂心的事，再按这段时间的实际体验作答；没有合适的事或不想继续时，可以跳过。',
+  },
+  share: { title: '这件事，占据了我多少生活？', description: '观察一件挂心事在日常里的位置；匿名卡片不含姓名、答案或分数。' },
 }

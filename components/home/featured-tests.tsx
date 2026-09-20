@@ -1,6 +1,9 @@
 import Link from 'next/link'
+import { assessmentRegistry } from '@/lib/assessments/registry'
 
 export function FeaturedTests() {
+  const featuredAssessments = assessmentRegistry.filter((entry) => entry.release !== 'blocked').slice(0, 2)
+
   return (
     <section className="home-section featured-section" aria-labelledby="featured-tests-title">
       <div className="site-container featured-head">
@@ -8,8 +11,13 @@ export function FeaturedTests() {
         <Link href="/tests" className="text-link">查看全部测试 <span aria-hidden="true">→</span></Link>
       </div>
       <div className="site-container mini-card-grid">
-        <article className="mini-card"><p>彩绪探索</p><h3>你的社交电量还剩多少？</h3><span>用几分钟，看看自己想靠近还是想充电。</span></article>
-        <article className="mini-card"><p>彩绪探索</p><h3>你最近的心绪天气是什么？</h3><span>不是结论，只是一次温柔的自我观察。</span></article>
+        {featuredAssessments.map((assessment) => (
+          <article className="mini-card" key={assessment.slug}>
+            <p>{assessment.kind === 'exploration' ? '彩绪探索' : '专业自测'}</p>
+            <h3><Link href={`/tests/${assessment.slug}`}>{assessment.title}</Link></h3>
+            <span>{assessment.description}</span>
+          </article>
+        ))}
       </div>
     </section>
   )

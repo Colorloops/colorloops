@@ -6,7 +6,7 @@ import { explorationSafety, frequencyOptions as options, originalSource } from '
 export const emotionalRecovery: ExplorationAssessmentDefinition = {
   slug: 'emotional-recovery', title: '情绪回弹', kind: 'exploration', risk: 'low', release: 'released',
   description: '小波折之后，什么能让你慢慢安定？观察最近恢复情绪的空间和支持。',
-  category: '情绪与恢复', estimatedMinutes: 2,
+  category: '情绪状态', estimatedMinutes: 2,
   questions: [
     { id: 'emotional-recovery-q1', prompt: '遇到不顺心的小事后，我能找到让自己稍微安定的做法。', options },
     { id: 'emotional-recovery-q2', prompt: '事情已经结束，我仍长时间反复想着当时的不快。', options, reverse: true },

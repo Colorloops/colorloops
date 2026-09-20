@@ -7,7 +7,7 @@ import { originalSource, preferenceSafety } from './shared'
 export const cityAnimal: ExplorationAssessmentDefinition = {
   slug: 'city-animal', title: '城市动物图鉴', kind: 'exploration', risk: 'low', release: 'released',
   description: '把日常偏好画成一种小动物：街巷探索、角落观察、熟地经营。找找与你此刻相像的城市身影。',
-  category: '趣味自我探索', estimatedMinutes: 3,
+  category: '人格探索', estimatedMinutes: 3,
   questions: [
     { id: 'city-animal-q1', prompt: '比约定时间早到一条街，你更想做什么？', options: [
       { label: '顺着没走过的小路看看', value: 0, dimensions: { cityRove: 1 } },

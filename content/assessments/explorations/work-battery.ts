@@ -6,7 +6,7 @@ import { explorationSafety, frequencyOptions as options, originalSource } from '
 export const workBattery: ExplorationAssessmentDefinition = {
   slug: 'work-battery', title: '工作电量', kind: 'exploration', risk: 'low', release: 'released',
   description: '工作或学习时，你的精力够用吗？看看任务消耗、休息和下班后的余量。',
-  category: '工作与生活', estimatedMinutes: 2,
+  category: '压力与职场', estimatedMinutes: 2,
   questions: [
     { id: 'work-battery-q1', prompt: '开始当天主要任务时，我有够用的精力。', options },
     { id: 'work-battery-q2', prompt: '还没到计划休息的时间，我就觉得精力被用尽了。', options, reverse: true },

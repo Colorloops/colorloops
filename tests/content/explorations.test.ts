@@ -5,6 +5,7 @@ import type { AssessmentAnswers } from '@/lib/assessments/types'
 
 const explorations = assessmentRegistry.filter((entry) => entry.kind === 'exploration')
 const slugs = ['social-battery', 'mood-weather', 'inner-rhythm', 'work-battery', 'love-self', 'intimacy-distance', 'emotional-recovery', 'life-occupation', 'city-animal', 'relationship-strategy']
+const topicCategories = ['情绪状态', '人格探索', '亲密关系', '压力与职场', '成长与选择']
 
 it('publishes all ten original explorations through the catalog and direct-link registry', () => {
   expect(explorations).toHaveLength(10)
@@ -21,6 +22,31 @@ it('publishes all ten original explorations through the catalog and direct-link 
     expect(entry.safety.limitations?.join('')).toContain('未经心理测量学验证')
     expect(entry.share.description).toContain('不含姓名、答案或分数')
   }
+})
+
+it('maps every exploration into one of the five catalog topics and covers every topic', () => {
+  expect(new Set(explorations.map((entry) => entry.category))).toEqual(new Set(topicCategories))
+  for (const entry of explorations) expect(topicCategories).toContain(entry.category)
+})
+
+it('keeps selfhood and boundaries at the center of the romantic-relationship exploration', () => {
+  const entry = explorations.find((assessment) => assessment.slug === 'love-self')!
+  expect(entry.title).toBe('恋爱时，你还剩多少自己？')
+  expect(entry.category).toBe('亲密关系')
+  expect(`${entry.description} ${entry.questions.map((question) => question.prompt).join(' ')}`).toMatch(/恋爱|伴侣/)
+  expect(entry.questions.map((question) => question.prompt).join(' ')).toMatch(/边界|意愿|节奏|朋友/)
+  expect(entry.safety.recallPeriod).toContain('基本安全、彼此尊重')
+  expect(entry.safety.recallPeriod).toContain('可以跳过')
+})
+
+it('asks how much one chosen concern occupies life without turning the result into a diagnosis', () => {
+  const entry = explorations.find((assessment) => assessment.slug === 'life-occupation')!
+  expect(entry.title).toBe('这件事，正在占据你多少生活？')
+  expect(entry.description).toContain('选定一件')
+  expect(entry.questions.every((question) => question.prompt.includes('这件事'))).toBe(true)
+  expect(entry.questions.filter((question) => question.reverse)).toHaveLength(4)
+  expect(entry.safety.disclaimer).toContain('不是诊断')
+  expect(entry.safety.recallPeriod).toContain('同一件')
 })
 
 it('provides unique question IDs and complete finite options for every question', () => {

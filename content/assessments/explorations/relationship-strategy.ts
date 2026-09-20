@@ -7,7 +7,7 @@ import { originalSource, preferenceSafety } from './shared'
 export const relationshipStrategy: ExplorationAssessmentDefinition = {
   slug: 'relationship-strategy', title: '你的相处招式', kind: 'exploration', risk: 'low', release: 'released',
   description: '相处遇到小岔路时，你更常先说清楚、一起做点事，还是缓一缓？观察自己惯用的第一步。',
-  category: '关系与沟通', estimatedMinutes: 3,
+  category: '亲密关系', estimatedMinutes: 3,
   questions: [
     { id: 'relationship-strategy-q1', prompt: '和熟人对周末安排有不同想法，你更想先？', options: [
       { label: '说出各自在意什么，再谈怎么安排', value: 0, dimensions: { relationClarify: 1 } },

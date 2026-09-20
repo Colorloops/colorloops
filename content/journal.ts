@@ -1,3 +1,5 @@
+import { BRAND_SHARE_IMAGE } from '@/lib/share-metadata'
+
 export const journalCategories = [
   '情绪与自我',
   '关系与边界',
@@ -32,7 +34,7 @@ export const journalEntries: readonly JournalEntry[] = [
     category: '情绪与自我',
     readingMinutes: 5,
     publishedAt: '2026-09-18',
-    shareImage: '/assets/colorloops-logo-transparent-light.png',
+    shareImage: BRAND_SHARE_IMAGE,
     body: [
       {
         paragraphs: [
@@ -63,7 +65,7 @@ export const journalEntries: readonly JournalEntry[] = [
     category: '关系与边界',
     readingMinutes: 6,
     publishedAt: '2026-09-12',
-    shareImage: '/assets/colorloops-logo-transparent-light.png',
+    shareImage: BRAND_SHARE_IMAGE,
     body: [
       {
         paragraphs: [
@@ -88,7 +90,7 @@ export const journalEntries: readonly JournalEntry[] = [
     category: '成长与选择',
     readingMinutes: 5,
     publishedAt: '2026-09-06',
-    shareImage: '/assets/colorloops-logo-transparent-light.png',
+    shareImage: BRAND_SHARE_IMAGE,
     body: [
       {
         paragraphs: [
@@ -113,7 +115,7 @@ export const journalEntries: readonly JournalEntry[] = [
     category: '心理书架',
     readingMinutes: 7,
     publishedAt: '2026-08-30',
-    shareImage: '/assets/colorloops-logo-transparent-light.png',
+    shareImage: BRAND_SHARE_IMAGE,
     body: [
       {
         paragraphs: [

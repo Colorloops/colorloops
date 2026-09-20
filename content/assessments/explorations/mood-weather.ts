@@ -6,7 +6,7 @@ import { explorationSafety, frequencyOptions as options, originalSource } from '
 export const moodWeather: ExplorationAssessmentDefinition = {
   slug: 'mood-weather', title: '心情天气', kind: 'exploration', risk: 'low', release: 'released',
   description: '不要求每天晴朗。看看最近的心情有多少舒展的空隙，给当下找一个天气比喻。',
-  category: '情绪观察', estimatedMinutes: 2,
+  category: '情绪状态', estimatedMinutes: 2,
   questions: [
     { id: 'mood-weather-q1', prompt: '日常的小片刻，会让我感到一点轻松。', options },
     { id: 'mood-weather-q2', prompt: '琐事接连出现时，我感觉心里挤得没有空隙。', options, reverse: true },

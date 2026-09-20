@@ -6,7 +6,7 @@ import { explorationSafety, frequencyOptions as options, originalSource } from '
 export const socialBattery: ExplorationAssessmentDefinition = {
   slug: 'social-battery', title: '社交电量', kind: 'exploration', risk: 'low', release: 'released',
   description: '最近的你，更想见面还是留白？用 8 个日常片段看看社交安排与精力是否合拍。',
-  category: '社交与独处', estimatedMinutes: 2,
+  category: '情绪状态', estimatedMinutes: 2,
   questions: [
     { id: 'social-battery-q1', prompt: '忙完一天后，我还有余力和喜欢的人聊一会儿。', options },
     { id: 'social-battery-q2', prompt: '收到聚会邀请时，我先想到的是想安静待着。', options, reverse: true },

@@ -8,6 +8,14 @@
 .test-filters [aria-selected=true] { background: white; box-shadow: var(--shadow-soft); }
 .test-search { display: grid; gap: 0.4rem; font-size: 0.85rem; color: var(--muted); }
 .test-search input { min-height: 48px; width: min(22rem, 100%); padding: 0.6rem 1rem; border: 1px solid var(--line); border-radius: 1rem; background: white; color: var(--ink); }
+.test-filter-group { flex-basis: 100%; min-width: 0; padding: 0; border: 0; }
+.test-filter-group legend, .test-duration { color: var(--muted); font-size: 0.85rem; }
+.test-filter-options { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.45rem; }
+.test-filter-options button, .test-reset { min-height: 44px; padding: 0.55rem 0.95rem; border: 1px solid var(--line); border-radius: var(--radius-pill); background: white; color: var(--ink); cursor: pointer; }
+.test-filter-options button[aria-pressed=true] { border-color: var(--violet); background: #f1edff; color: var(--focus); font-weight: 700; }
+.test-duration { display: grid; gap: 0.4rem; }
+.test-duration select { min-height: 48px; padding: 0.6rem 2.5rem 0.6rem 1rem; border: 1px solid var(--line); border-radius: 1rem; background: white; color: var(--ink); }
+.test-reset { color: var(--focus); font-weight: 700; }
 .test-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
 .test-card { padding: 1.7rem; border: 1px solid var(--line); border-radius: var(--radius-card); background: white; }
 .test-card-exploration { background: linear-gradient(145deg, #f6edff, #fff9f2); }
@@ -47,4 +55,4 @@
 .exploration-share-card strong { font-size: 1.8rem; }
 .exploration-share-card small { display: block; margin-top: 1rem; }
 @media (max-width: 900px) { .test-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 580px) { .test-grid { grid-template-columns: 1fr; } .test-search, .test-search input { width: 100%; } .test-privacy { padding: 1.4rem; } .test-privacy .button { white-space: normal; } .assessment-actions .button { flex: 1; } }
+@media (max-width: 580px) { .test-grid { grid-template-columns: 1fr; } .test-search, .test-search input, .test-duration, .test-duration select, .test-reset { width: 100%; } .test-privacy { padding: 1.4rem; } .test-privacy .button { white-space: normal; } .assessment-actions .button { flex: 1; } }
