@@ -114,9 +114,8 @@ export default function AboutPage() {
             </div>
             <aside className="creator-links" aria-labelledby="creator-links-title">
               <h3 id="creator-links-title">关于创造者</h3>
-              <p>品牌站不展开个人履历。如需了解专业背景，可从下方外部入口查看。</p>
-              <a href="https://github.com/colorloops" target="_blank" rel="noreferrer">访问创造者页面 <span aria-hidden="true">↗</span></a>
-              <a href="/assets/raina-li-resume.pdf" target="_blank" rel="noreferrer">查看创造者简历 <span aria-hidden="true">↗</span></a>
+              <p>认识 Colorloops 背后的创造者与她正在做的事情。</p>
+              <a href="https://me.colorloops.app" target="_blank" rel="noreferrer">访问创造者页面 <span aria-hidden="true">↗</span></a>
             </aside>
           </div>
         </section>

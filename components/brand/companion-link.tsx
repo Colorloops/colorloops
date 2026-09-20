@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
 
-// The destination remains unset until the real companion product URL is supplied.
+const DEFAULT_COMPANION_URL = 'https://ai.colorloops.app'
+
 export function getCompanionUrl(): string | undefined {
-  const configuredUrl = process.env.NEXT_PUBLIC_COMPANION_URL?.trim()
-  if (!configuredUrl) return undefined
+  const configuredUrl = process.env.NEXT_PUBLIC_COMPANION_URL?.trim() || DEFAULT_COMPANION_URL
 
   try {
     const url = new URL(configuredUrl)

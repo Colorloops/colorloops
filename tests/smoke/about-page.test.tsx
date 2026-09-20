@@ -15,5 +15,7 @@ it('explains the Colorloops story and keeps assessments, AI support, and urgent 
 
   expect(screen.getByRole('heading', { name: '有些时刻，请优先寻求真实世界的帮助' })).toBeInTheDocument()
   expect(screen.getByText(/AI 情绪陪伴不替代心理咨询/)).toBeInTheDocument()
-  expect(screen.getByRole('link', { name: '查看创造者简历' })).toHaveAttribute('href', '/assets/raina-li-resume.pdf')
+  expect(screen.getByRole('link', { name: '访问创造者页面' })).toHaveAttribute('href', 'https://me.colorloops.app')
+  expect(screen.queryByRole('link', { name: /简历/ })).not.toBeInTheDocument()
+  expect(document.body).not.toHaveTextContent('个人履历')
 })

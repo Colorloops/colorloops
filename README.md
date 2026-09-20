@@ -20,10 +20,11 @@ pnpm test:e2e
 
 复制 `.env.example` 为 `.env.local`，或在部署平台设置环境变量，然后重新构建：
 
-- `NEXT_PUBLIC_SITE_URL`：真实官网的完整 HTTP(S) origin（协议和域名，不带路径、查询参数、片段或用户名密码）。它优先于部署平台的 `VERCEL_URL`；若只有 `VERCEL_URL`，会以 HTTPS 解析该部署域名。两者均未配置时仅为本地预览回退到 `http://localhost:3000`。不要把该回退作为正式网站地址；生产域名尚未指定。
-- `NEXT_PUBLIC_COMPANION_URL`：真实 AI 情绪陪伴产品页地址。此项仍待提供；留空或无效时所有陪伴入口保持禁用并提示尚未开放。配置真实地址后，入口会直接跳转到该产品页。公开前需验证产品页可访问及其注册或购买流程。
+- `NEXT_PUBLIC_SITE_URL`：官网的完整 HTTP(S) origin，正式值为 `https://colorloops.app`。它优先于部署平台的 `VERCEL_URL`；若只有 `VERCEL_URL`，会以 HTTPS 解析该部署域名。未配置时使用已确认的正式官网地址。
+- `NEXT_PUBLIC_COMPANION_URL`：AI 情绪陪伴产品地址，正式值为 `https://ai.colorloops.app`。未配置时使用该正式地址；显式配置为非法地址时入口会安全禁用。
+- 创造者独立页面为 `https://me.colorloops.app`；品牌站不提供个人简历或简历下载。
 
-环境变量在静态构建时生效，修改后必须重新构建。浏览器自动化使用保留测试域名 `https://release.example.test` 验证 canonical、分享 URL 和图片地址，不代表生产域名。
+环境变量在静态构建时生效，修改后必须重新构建。浏览器自动化使用正式域名验证 canonical、分享 URL 和 AI 产品入口。
 
 ## 首版范围
 

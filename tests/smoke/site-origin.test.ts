@@ -1,7 +1,7 @@
 import { getSiteOrigin } from '@/lib/site-origin'
 
-it('uses a documented localhost fallback only when unconfigured', () => {
-  expect(getSiteOrigin({}).href).toBe('http://localhost:3000/')
+it('uses the confirmed Colorloops production origin when unconfigured', () => {
+  expect(getSiteOrigin({}).href).toBe('https://colorloops.app/')
 })
 
 it('uses the explicitly configured non-localhost origin before the deployment origin', () => {

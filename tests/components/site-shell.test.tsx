@@ -3,6 +3,14 @@ import { SiteShell } from '@/components/brand/site-shell'
 
 afterEach(() => vi.unstubAllEnvs())
 
+it('uses the confirmed AI companion product when no override is configured', () => {
+  vi.stubEnv('NEXT_PUBLIC_COMPANION_URL', undefined)
+  render(<SiteShell><main>content</main></SiteShell>)
+
+  expect(screen.getByRole('link', { name: '聊一聊' })).toHaveAttribute('href', 'https://ai.colorloops.app/')
+  expect(screen.getByRole('link', { name: '免费开始使用' })).toHaveAttribute('href', 'https://ai.colorloops.app/')
+})
+
 it('provides the approved navigation and configured companion destination', () => {
   vi.stubEnv('NEXT_PUBLIC_COMPANION_URL', 'https://companion.example.test/start')
   render(<SiteShell><main>content</main></SiteShell>)
@@ -18,8 +26,8 @@ it('provides the approved navigation and configured companion destination', () =
   expect(within(screen.getByRole('banner')).getByRole('link', { name: 'Colorloops 彩绪首页' })).toHaveAttribute('href', '/')
 })
 
-it.each([undefined, '', 'javascript:alert(1)', '/chat', 'not-a-url', 'https://user:secret@companion.example.test/start'])(
-  'disables companion actions when the product URL is unavailable or invalid (%s)',
+it.each(['javascript:alert(1)', '/chat', 'not-a-url', 'https://user:secret@companion.example.test/start'])(
+  'disables companion actions when an explicit product URL is invalid (%s)',
   (url) => {
     vi.stubEnv('NEXT_PUBLIC_COMPANION_URL', url)
     render(<SiteShell><main>content</main></SiteShell>)

@@ -9,13 +9,13 @@
 | `pnpm test` | PASS：15 个文件，99 项测试 |
 | `pnpm lint` | PASS，无 lint 诊断；已删除过时的组件排除项 |
 | `pnpm exec tsc --noEmit` | PASS，完整仓库类型检查 |
-| `pnpm run build` | PASS，已恢复构建时类型检查；未配置环境变量时只使用本地预览回退 |
-| `NEXT_PUBLIC_SITE_URL=https://release.example.test NEXT_PUBLIC_COMPANION_URL= pnpm run build` | PASS；30 个生成项包含 18 个内容页及分享图片、404 等；陪伴入口保持禁用 |
+| `pnpm run build` | PASS，已恢复构建时类型检查；未配置环境变量时使用已确认的正式域名 |
+| `NEXT_PUBLIC_SITE_URL=https://colorloops.app NEXT_PUBLIC_COMPANION_URL=https://ai.colorloops.app pnpm run build` | PASS；30 个生成项包含 18 个内容页及分享图片、404 等；陪伴入口指向正式 AI 产品 |
 | `pnpm test:e2e` | PASS：18 项 Chromium 浏览器测试，59.8 秒 |
 | `git diff --check` | PASS |
 | 静态导出额外核验 | 18 个内容 HTML 均含测试域名 canonical，无 localhost 元信息；5 个专业量表页面均未导出 |
 
-`release.example.test` 是自动化使用的保留测试域名，不是已确定的生产域名。实际部署必须重新配置并构建。
+正式官网、AI 产品和创造者页面已分别确认为 `colorloops.app`、`ai.colorloops.app` 和 `me.colorloops.app`。
 
 ## 已验证的行为
 
@@ -27,7 +27,7 @@
 - 10 个真实探索的匿名 SVG 含探索标题和非诊断提示，不包含题目、答案字段、得分、姓名或保存时间。测试分享链接只含测试路径，不携带个人结果。另验证示例分享卡可实际下载。
 - 全部内容页 canonical 和分享图片使用配置的非 localhost origin，图片请求返回 200 及 image 类型；探索详情分享 URL、Twitter 卡片类型正确。
 - PHQ-9、GAD-7、RSES、ASRS-6、PBI 不在发布注册表和目录链接中，静态生成参数及最终导出均不包含这些详情或结果页面。本次没有已发布的专业结果页，因此未伪造“专业结果页验收通过”。专业安全结果组件仅有明确标记的合成测试夹具覆盖。
-- 陪伴 URL 未配置：入口禁用，没有虚假聊天输入框。第二阶段“未来的 10 次轻体验”区域明确写着尚未开放。配置外部目标后的链接行为有单元测试覆盖，但真实外部产品尚未验证。
+- 所有陪伴入口指向 `https://ai.colorloops.app`，没有虚假聊天输入框。第二阶段“未来的 10 次轻体验”区域仍明确写着尚未开放。
 
 ## 本次修复
 
@@ -40,14 +40,14 @@
 
 ## 部署配置与限制
 
-正式部署前必须同时设置 `NEXT_PUBLIC_SITE_URL` 和 `NEXT_PUBLIC_COMPANION_URL`，并在设置后重新构建。前者必须是正式官网 origin；后者必须是真实 AI 情绪陪伴产品页地址。当前没有已确认的生产域名或产品 URL，因此本记录不填造任何地址，未完成这两项配置前不得把陪伴入口标记为已上线。
+正式部署建议显式设置 `NEXT_PUBLIC_SITE_URL=https://colorloops.app` 与 `NEXT_PUBLIC_COMPANION_URL=https://ai.colorloops.app`，并在设置后重新构建。代码在缺少环境变量时也会使用这两个已确认的正式地址。
 
-1. `NEXT_PUBLIC_SITE_URL`：正式官网 origin 尚未指定。正式部署必须显式配置此项。构建逻辑仍支持用 `VERCEL_URL` 生成临时部署预览；两者均缺失时回退 `http://localhost:3000`，仅用于本地预览，不能作为正式部署配置。两种来源均经过校验。具体配置见 README 和 `.env.example`。
-2. `NEXT_PUBLIC_COMPANION_URL`：仍待提供，是激活陪伴入口所需的部署配置。不能声称外部陪伴已可用。提供后须重建并人工检查真实产品页和注册/购买流程。
-3. 专业量表均保持 blocked。中文版本、权利及安全发布条件见 `docs/assessments/`；未批准前不加入注册表。
-4. 本次浏览器验收使用 Chromium 桌面模拟移动视口，未覆盖真机 Safari、完整屏幕阅读器或外部平台真实分享预览，不等同于完整 WCAG 审计。
-5. 仍有不阻断验证的工具提示：嵌套 worktree 的多个锁文件导致 Next 自动推断 workspace root；Vite 提示未来原生配置加载及 tsconfig-paths 插件迁移；运行器的 NO_COLOR/FORCE_COLOR 提示。曾尝试指定 worktree 根目录导致本地开发服务器启动超时，已撤回该配置。
-6. 沙箱内初次 E2E 启动、一次重新编译的 CSS worker 遇到端口权限错误；使用获准的本地进程权限后构建及浏览器检查通过。没有通过关闭测试来处理这些限制。
+1. `NEXT_PUBLIC_SITE_URL`：正式官网 origin 为 `https://colorloops.app`。构建逻辑仍支持用 `VERCEL_URL` 生成临时部署预览；所有来源均经过校验。
+2. `NEXT_PUBLIC_COMPANION_URL`：正式 AI 情绪陪伴产品为 `https://ai.colorloops.app`。发布前仍需人工检查真实产品页及注册或购买流程。
+3. 创造者独立页面为 `https://me.colorloops.app`；品牌站只保留此入口，不再提供简历文件或下载链接。
+4. 专业量表均保持 blocked。中文版本、权利及安全发布条件见 `docs/assessments/`；未批准前不加入注册表。
+5. 本次浏览器验收使用 Chromium 桌面模拟移动视口，未覆盖真机 Safari、完整屏幕阅读器或外部平台真实分享预览，不等同于完整 WCAG 审计。
+6. 仍有不阻断验证的工具提示：嵌套 worktree 的多个锁文件导致 Next 自动推断 workspace root；Vite 提示未来原生配置加载及 tsconfig-paths 插件迁移；运行器的 NO_COLOR/FORCE_COLOR 提示。
 
 ## 截图
 

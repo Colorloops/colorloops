@@ -17,7 +17,7 @@ for (const width of [390, 1440]) {
     }
     await page.goto('/')
     await expect(page.getByRole('heading', { name: '让心绪有颜色，让陪伴有回响。' })).toBeVisible()
-    await expect(page.getByRole('button', { name: '免费开始使用', exact: true })).toBeDisabled()
+    await expect(page.getByRole('link', { name: '免费开始使用', exact: true })).toHaveAttribute('href', 'https://ai.colorloops.app/')
     await page.screenshot({ path: `test-results/home-${width}.png`, fullPage: true })
     await page.goto('/journal')
     await page.screenshot({ path: `test-results/journal-${width}.png`, fullPage: true })
@@ -37,6 +37,8 @@ test('keyboard skip link, mobile menu and reduced motion remain usable', async (
   await menu.focus()
   await page.keyboard.press('Enter')
   await expect(page.getByRole('link', { name: '测一测', exact: true })).toBeVisible()
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('link', { name: '聊一聊', exact: true })).toBeFocused()
   await page.keyboard.press('Tab')
   await expect(page.getByRole('link', { name: '测一测', exact: true })).toBeFocused()
   await page.keyboard.press('Escape')

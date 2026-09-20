@@ -79,11 +79,11 @@ it('uses the configured external companion destination for all homepage chat act
   expect(screen.getByRole('region', { name: '未来的 10 次轻体验' })).toHaveTextContent('尚未开放')
 })
 
-it('keeps the homepage chat actions disabled while the product destination is unavailable', () => {
+it('uses the confirmed AI companion destination by default', () => {
   vi.stubEnv('NEXT_PUBLIC_COMPANION_URL', undefined)
   render(<HomePage />)
   for (const name of ['和 AI 伙伴聊聊', '从一句话开始', '和伙伴说说', '开始一段陪伴']) {
-    expect(screen.getByRole('button', { name })).toBeDisabled()
+    expect(screen.getByRole('link', { name })).toHaveAttribute('href', 'https://ai.colorloops.app/')
   }
   expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
 })

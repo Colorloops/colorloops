@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import { assessmentRegistry } from '../../lib/assessments/registry'
 import { journalEntries } from '../../content/journal'
 
-const origin = 'https://release.example.test'
+const origin = 'https://colorloops.app'
 
 test('canonical and share images use the configured public origin on every released route', async ({ page, request }) => {
   for (const path of ['/', '/tests', '/journal', '/about', ...assessmentRegistry.map(({ slug }) => `/tests/${slug}`), ...journalEntries.map(({ slug }) => `/journal/${slug}`)]) {
