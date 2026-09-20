@@ -12,6 +12,6 @@ export default defineConfig([
     },
   },
   globalIgnores([
-    '.next/**', 'out/**', 'build/**', 'next-env.d.ts', 'playwright-report/**', 'test-results/**',
+    '.next/**', '.worktrees/**', 'out/**', 'build/**', 'next-env.d.ts', 'playwright-report/**', 'test-results/**',
   ]),
 ])
